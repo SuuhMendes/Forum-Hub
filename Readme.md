@@ -103,7 +103,7 @@ Se outro usuário tentar excluir, será lançada uma exceção personalizada.**
  1. **Faça o clone deste repositório:**
 
 ````
-git clone https://github.com/thalyaalves98/ForumHub.git
+git clone https://github.com/SuuhMendes/Forum-Hub.git
 ````
 2. **Configure o Banco de Dados:**
 

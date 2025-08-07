@@ -4,6 +4,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.desafio.alura.ForumHub.domain.usuario.Usuario;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -13,7 +14,9 @@ import java.time.ZoneId;
 @Service
 public class TokenService {
 
-    private String secret = "123456";
+
+    @Value("${jwt.secret}")
+    private String secret;
 
     public String gerarToken(Usuario user) {
         try {

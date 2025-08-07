@@ -1,7 +1,6 @@
 package com.desafio.alura.ForumHub.service;
 
 
-import com.desafio.alura.ForumHub.domain.usuario.DadosAutenticacao;
 import com.desafio.alura.ForumHub.domain.usuario.DadosCadastroUsuario;
 import com.desafio.alura.ForumHub.domain.usuario.Usuario;
 import com.desafio.alura.ForumHub.repository.UsuarioRepository;

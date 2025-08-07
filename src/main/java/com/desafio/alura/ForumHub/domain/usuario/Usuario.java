@@ -1,7 +1,6 @@
 package com.desafio.alura.ForumHub.domain.usuario;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -13,6 +12,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+
 @Entity
 @Table(name = "usuarios")
 @Getter
@@ -37,12 +37,10 @@ public class Usuario implements UserDetails {
     }
 
     public Usuario(@NotNull String nome, @NotNull String login, @NotNull String senha) {
-        this.nome=nome;
+        this.nome = nome;
         this.login = login;
         this.senha = senha;
     }
-
-
 
 
     @Override

@@ -16,6 +16,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 @RestController
 @RequestMapping("/topicos")
 public class TopicoController {
@@ -49,11 +50,12 @@ public class TopicoController {
     @Transactional
     public ResponseEntity<DetalhamentoTopico> atualizarTopico(
             @PathVariable Long id,
-            @RequestBody @Valid AtualizacaoTopico atualizacaoTopico) {
+            @RequestBody @Valid AtualizacaoTopico atualizacaoTopico, @AuthenticationPrincipal Usuario usuario) {
 
-        var topicoAtualizado = service.atualizarTopico(id, atualizacaoTopico);
+        var topicoAtualizado = service.atualizarTopico(id, atualizacaoTopico, usuario);
         return ResponseEntity.ok(topicoAtualizado);
     }
+
     @DeleteMapping("deletar/{id}")
     @Transactional
     public ResponseEntity deletarTopico(@PathVariable Long id, @AuthenticationPrincipal Usuario usuario) {

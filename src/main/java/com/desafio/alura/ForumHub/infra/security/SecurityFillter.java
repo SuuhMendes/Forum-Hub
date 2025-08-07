@@ -12,40 +12,41 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+
 @Component
 public class SecurityFillter extends OncePerRequestFilter {
-        @Autowired
-        private TokenService tokenService;
-        @Autowired
-        UsuarioRepository usuarioRepository;
+    @Autowired
+    private TokenService tokenService;
+    @Autowired
+    UsuarioRepository usuarioRepository;
 
-        @Override
-        protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-            var tokenJwt = recuperarTokenJwt(request);
-            if (tokenJwt != null) {
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        var tokenJwt = recuperarTokenJwt(request);
+        if (tokenJwt != null) {
 
-                var login = tokenService.obterDadosDoToken(tokenJwt);
-                var usuario = usuarioRepository.findBylogin(login);
+            var login = tokenService.obterDadosDoToken(tokenJwt);
+            var usuario = usuarioRepository.findBylogin(login);
 
-                var authentication = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
+            var authentication = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
 
-                SecurityContextHolder.getContext().setAuthentication(authentication);
-
-            }
-
-
-            filterChain.doFilter(request, response);
+            SecurityContextHolder.getContext().setAuthentication(authentication);
 
         }
 
-        private String recuperarTokenJwt(HttpServletRequest request) {
-            var authorization = request.getHeader("Authorization");
 
-            if (authorization != null) {
-                return authorization.replace("Bearer ", "");
+        filterChain.doFilter(request, response);
 
-            }
-            return null;
-        }
     }
+
+    private String recuperarTokenJwt(HttpServletRequest request) {
+        var authorization = request.getHeader("Authorization");
+
+        if (authorization != null) {
+            return authorization.replace("Bearer ", "");
+
+        }
+        return null;
+    }
+}
 
